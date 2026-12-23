@@ -164,7 +164,7 @@ function shopsBlock(shops, r, src) {
   const dong = dongSlugOf(r);
   const cards = shops.map((l) => { let c = {}; try { c = JSON.parse(l.content || '{}'); } catch { /* 깨진 content: 이름만 */ } return `<a class="card" href="${esc(withSrc(`/p/${l.slug}`, src))}"><h3>${esc(l.name || c.name)}</h3>${c.tagline ? `<p>${esc(c.tagline)}</p>` : ''}<span class="more">업체 페이지 보기 →</span></a>`; }).join('');
   return `<section class="sec" id="shops"><div class="sec-h"><h2>${esc(r.name)} 등록 업체</h2><p>${shops.length ? '직접 페이지를 만든 동네 업체예요. 업체 페이지에서 바로 문의할 수 있어요.' : '아직 이 동네에 직접 등록한 업체가 없어요. 위 문자 상담으로 남겨 주시면 가까운 업체와 이어 드려요.'}</p></div>
-${cards ? `<div class="grid g2">${cards}</div>` : ''}<div class="row" style="margin-top:14px">${dong ? `<a class="btn btn-line" href="${esc(withSrc(`/d/${dong}`, src))}">${esc(DONG_NAME[dong])} 업체 전체 보기</a>` : ''}<a class="btn btn-line" href="https://m.bizhelp.kr/free">홍보페이지 만들기 (무료)</a></div></section>`;
+${cards ? `<div class="grid g2">${cards}</div>` : ''}<div class="row" style="margin-top:14px">${dong ? `<a class="btn btn-line" href="${esc(withSrc(`/d/${dong}`, src))}">${esc(DONG_NAME[dong])} 업체 전체 보기</a>` : ''}<a class="btn btn-line" href="https://m.bizhelp.kr/free">홍보페이지 만들기 — 제작비 0원, 월 요금 확인하기</a></div></section>`;
 }
 
 // ── 키워드 × 지역
@@ -255,7 +255,7 @@ function recentBlock() {
 <div class="rw">${items.map((g) => `<figure><span class="tag">AFTER</span><a href="${esc(kwPath(g))}"><img src="/ba/${esc(g.slug)}/${esc(BA[g.slug][0])}-after.webp" alt="${esc(g.keyword)} 작업 후" loading="lazy" decoding="async"></a><figcaption>${esc(g.keyword)}<span>실제 작업 사진</span></figcaption></figure>`).join('')}</div></section>`;
 }
 
-const partnerBlock = (h, p) => `<section class="partner"><div><h2>${esc(h)}</h2><p>${esc(p)}</p></div><a class="btn" href="https://m.bizhelp.kr/free">홍보페이지 만들기 (무료)</a></section>`;
+const partnerBlock = (h, p) => `<section class="partner"><div><h2>${esc(h)}</h2><p>${esc(p)}</p></div><a class="btn" href="https://m.bizhelp.kr/free">홍보페이지 만들기 — 제작비 0원, 월 요금 확인하기</a></section>`;
 
 const designTrust = () => `<div class="wrap"><div class="trust tr-top"><div><b>확인된 업체만</b>직접 등록 업체는 사업자·휴대폰 확인</div><div><b>동네 단위</b>읍·면·동 이름으로 바로 찾기</div><div><b>사진 먼저</b>실제 작업 사진을 보고 선택</div><div><b>견적 문의</b>동네 업체에 문의·견적 요청</div></div></div>`;
 
